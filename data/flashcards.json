@@ -1,0 +1,946 @@
+{
+  "sections": [
+    {
+      "id": "ea4fb538-19bd-4815-89a9-d9ccf89c6ee9",
+      "name": "A-Level Edexcel Further Maths — Decision 1",
+      "subsections": [
+        {
+          "id": "d8434e6b-8312-487f-8045-cd49f271ce27",
+          "name": "Algorithms & Flow Charts",
+          "flashcards": [
+            {
+              "id": "a8bab864-2db1-4db3-b100-cd321bfb3e46",
+              "question": "What is an algorithm?",
+              "answer": "A finite sequence of unambiguous step-by-step instructions carried out to solve a problem.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "1e386047-89ad-4d15-8c13-ea48a30537d5",
+              "question": "What does it mean for an algorithm to be finite?",
+              "answer": "It must terminate after a finite number of steps — it cannot run forever.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "e9735ca4-2dcf-4ff2-a0ab-270c683d6be2",
+              "question": "What is a trace table used for?",
+              "answer": "To record the values of variables at each step when tracing through an algorithm given as text or a flow chart.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "05190e7b-48ba-493a-8ea5-4818579a52da",
+              "question": "In a flow chart, what does a parallelogram represent?",
+              "answer": "Input or output (data entering or leaving the algorithm).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "e0fb59b7-e188-49b8-a375-dbb61881aa82",
+              "question": "In a flow chart, what does a diamond represent?",
+              "answer": "A decision — a yes/no or true/false branch.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "a629fa1c-1c18-4967-9f9d-fa2152b27959",
+              "question": "In a flow chart, what does a rectangle represent?",
+              "answer": "A process or operation (e.g. assignment, calculation).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "e03cfe49-3ac7-43ab-a2b7-49c7bd6699fe",
+              "question": "What is the order (complexity) of an algorithm?",
+              "answer": "A measure of how the run-time of an algorithm grows as the size of the problem increases.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "05bb78ef-14df-44b2-92f8-3f31f236a212",
+              "question": "What is a heuristic algorithm?",
+              "answer": "An algorithm that finds a good (but not necessarily optimal) solution, often used when finding the optimal solution is impractical (e.g. first-fit bin packing).",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "a318364b-3b53-4510-97de-a2f345482258",
+          "name": "Bubble Sort",
+          "flashcards": [
+            {
+              "id": "84c42b06-7061-4575-bc06-c18f73655763",
+              "question": "Describe the bubble sort algorithm.",
+              "answer": "Compare adjacent items in a list. If they are in the wrong order, swap them. Repeat passes through the list until no swaps are needed on a complete pass. Each pass moves the largest unsorted item to its correct position.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "7da0f9e8-3d8c-4f9e-b6ee-287a6d2d8a0b",
+              "question": "When is a bubble sort complete?",
+              "answer": "When a full pass produces no exchanges — even if the list appears sorted earlier, all comparisons on a pass must be made.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "b9d8cefe-62ab-4ca4-a20f-62a75ce9c46b",
+              "question": "What is a pass in bubble sort?",
+              "answer": "One complete scan through the list comparing (and possibly swapping) adjacent pairs.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "c0a2ec21-169b-4c8c-904f-7897e5703b15",
+              "question": "What is the maximum number of passes needed to sort n items using bubble sort?",
+              "answer": "n − 1 passes (the list is always sorted after at most n − 1 passes).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "4d114722-b8ed-4380-8d39-32ccf6820e51",
+              "question": "What is the maximum number of comparisons in bubble sort for n items?",
+              "answer": "n(n − 1) / 2 comparisons.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "7f96efbd-a2f0-4521-b5d8-8a676aedabd5",
+              "question": "In which direction should bubble sort be performed consistently?",
+              "answer": "Always in one direction (either left-to-right or right-to-left) throughout all passes.",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "2530b7c2-ceab-4c8a-b3c4-b50f48729cab",
+          "name": "Quick Sort",
+          "flashcards": [
+            {
+              "id": "655f8410-447b-4578-a29d-72e7ec076fc8",
+              "question": "Describe the quick sort algorithm (Edexcel method).",
+              "answer": "1. Choose the item at the midpoint of the list as the pivot.\n2. Write all items less than the pivot (keeping order) in a sub-list.\n3. Write the pivot.\n4. Write all items greater than the pivot (keeping order) in a sub-list.\n5. Repeat for each sub-list until all items are sorted.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "14d143ca-577d-444b-87bc-16b2de9242fe",
+              "question": "How do you find the midpoint position for quick sort when N is odd?",
+              "answer": "Middle item position = ½(N + 1). E.g. for N = 9, the middle item is the 5th.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "92ba6d6a-fe9a-48ef-868b-ceb39017b9d4",
+              "question": "How do you find the midpoint position for quick sort when N is even?",
+              "answer": "Middle item position = ½(N + 2). E.g. for N = 6, the middle item is the 4th.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "d3abc96e-4096-468c-8fbb-088cb77eada3",
+              "question": "What is a pivot in quick sort?",
+              "answer": "The item selected from a sub-list to partition the remaining items into those less than and those greater than the pivot.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "4add9db7-5269-489e-a0fd-ce385dfa7188",
+              "question": "How many pivots should be chosen per iteration in quick sort?",
+              "answer": "One pivot per sub-list — not just one pivot for the entire list per iteration.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "16734c10-e7c1-409c-b4a3-79b7c6feebcf",
+              "question": "Why is quick sort generally more efficient than bubble sort?",
+              "answer": "It generally requires fewer comparisons because it partitions the list rather than comparing every adjacent pair repeatedly.",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "780a95be-41e5-4741-9453-b20ab6fd2aa2",
+          "name": "Binary Search",
+          "flashcards": [
+            {
+              "id": "13d6a4dd-b63e-4e60-9dfb-3e3f68c5030a",
+              "question": "What condition must a list satisfy before binary search can be used?",
+              "answer": "The list must be ordered (sorted alphabetically or numerically).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "83725b90-3737-456c-8efb-0afc0190dc5b",
+              "question": "Describe the binary search algorithm.",
+              "answer": "1. Find the midpoint of the current sub-list (same formula as quick sort).\n2. Compare the target with the midpoint item.\n3. If equal, the item is found.\n4. If the target is smaller, discard the upper half; if larger, discard the lower half (including the pivot).\n5. Repeat on the reduced sub-list until found or the sub-list is empty.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "4ff9c41d-607d-4d94-a10a-23640e9f9c1f",
+              "question": "What happens to the pivot item after each binary search comparison?",
+              "answer": "It is discarded — it does not appear in the next sub-list unless it matches the target.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "e2c73351-9f47-4ee0-9cff-a2ea86c4dd84",
+              "question": "What should you state at the end of a binary search?",
+              "answer": "A clear conclusion: either the item was found and its position, or the item is not in the list.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "5e9ae65d-f369-4cac-8e54-edff482ac9b4",
+              "question": "Why is binary search efficient?",
+              "answer": "Each step halves the search space, so it finds items much faster than a linear search on large ordered lists.",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "c4dd41f8-b8bd-4ffb-9c0a-07da32445d54",
+          "name": "Bin Packing",
+          "flashcards": [
+            {
+              "id": "51b4fe00-9bd3-4297-b1f0-1843fa120968",
+              "question": "What is the bin packing problem?",
+              "answer": "Pack items of given sizes into the minimum number of bins, each of fixed capacity, without exceeding any bin's capacity.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "37ce054e-fb97-4e3c-bb98-35ea9d5eb7da",
+              "question": "Describe the first-fit algorithm.",
+              "answer": "Take items in the given order (left to right). Place each item in the first bin that has enough remaining capacity. Open a new bin if needed.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "e5afff6f-1fe1-414d-a476-dcbdbf33ed8c",
+              "question": "Describe the first-fit decreasing (FFD) algorithm.",
+              "answer": "Sort items into decreasing order of size, then apply the first-fit algorithm to the reordered list.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "e26ecb47-5e8c-4ff0-bd77-00508de95061",
+              "question": "Describe the full-bin (optimal combination) approach.",
+              "answer": "Look for combinations of items that exactly fill a bin. Repeat to minimise the number of bins used. May yield an optimal solution.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "77a2775c-f854-4fc4-869f-e41b23a2a20b",
+              "question": "How do you find the lower bound on the number of bins needed?",
+              "answer": "Lower bound = ⌈ (total size of all items) ÷ (bin capacity) ⌉ — round up to the nearest integer.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "98a49e56-50f9-45fd-9911-6f4ff148e939",
+              "question": "How do you show a bin packing solution is optimal?",
+              "answer": "Show that the number of bins used equals the lower bound, or demonstrate a full-bin combination that uses the minimum number of bins.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "c2801607-1048-4d08-ab86-73ae62b9b90f",
+              "question": "What is a weakness of the first-fit algorithm?",
+              "answer": "It is a heuristic — it does not guarantee an optimal solution and may leave significant wasted space in bins.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "9ea77467-ed29-4b35-aa16-433ac4b82e79",
+              "question": "What is a strength of first-fit decreasing over first-fit?",
+              "answer": "Placing larger items first generally leads to fewer bins and less wasted space than first-fit on the original order.",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "979e39ee-d79c-409b-87e6-fbbfd792e179",
+          "name": "Graph Theory Definitions",
+          "flashcards": [
+            {
+              "id": "2808656c-93a0-4e57-b2e8-e472ffb1317e",
+              "question": "What is a vertex (node)?",
+              "answer": "A point in a graph representing a location, object, or event.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "cc21e677-687f-4b9e-94ef-2c08a8f34195",
+              "question": "What is an edge (arc)?",
+              "answer": "A line connecting two vertices, which may have a weight (length, cost, time, etc.).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "0e7ebfff-786a-4fcf-9639-64bb857d716a",
+              "question": "What is the degree (order) of a vertex?",
+              "answer": "The number of edges incident to that vertex. In a directed graph, split into in-degree and out-degree.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "cd85462f-ae71-4eea-a968-672eb182e713",
+              "question": "What is a walk?",
+              "answer": "A sequence of vertices where consecutive vertices are connected by an edge. Vertices and edges may be repeated.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "8bfbd547-15eb-44d4-9be9-47ab84a17f81",
+              "question": "What is a trail?",
+              "answer": "A walk in which no edge is repeated.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "605c3916-ae47-4a95-b524-49ac9e500225",
+              "question": "What is a path?",
+              "answer": "A walk in which no vertex is repeated.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "2cd04cb6-4626-4338-bfc5-b373a3001ae6",
+              "question": "What is a cycle?",
+              "answer": "A closed path — a path that starts and ends at the same vertex with no other repeated vertices.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "bdc505b0-7857-47d0-8d49-c51e217b8d76",
+              "question": "What is a tree?",
+              "answer": "A connected graph with no cycles. A tree with n vertices has exactly n − 1 edges.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "3bda261c-013c-4011-8a55-80d6ec159d0b",
+              "question": "What is a spanning tree?",
+              "answer": "A subgraph that connects all vertices of a network, contains no cycles, and includes exactly n − 1 edges for n vertices.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "0b7619d4-1cd5-467b-a0a0-af891ec3c753",
+              "question": "What is a minimum spanning tree (MST)?",
+              "answer": "A spanning tree whose total edge weight is as small as possible.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "391f152a-d77d-47d9-afae-ee93b4313174",
+              "question": "What is a connected graph?",
+              "answer": "A graph in which there is a path between every pair of vertices.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "4e04f05e-1dd1-42b9-b456-846e05b6d029",
+              "question": "What is a simple graph?",
+              "answer": "A graph with no loops (edges from a vertex to itself) and at most one edge between any pair of vertices.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "a5baa2d3-5f7c-41f7-baa9-95034b51684c",
+              "question": "What is a complete graph Kn?",
+              "answer": "A simple graph with n vertices where every pair of vertices is connected by an edge. It has n(n−1)/2 edges.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "71aa5b40-6605-4989-8efe-96073c9e5b69",
+              "question": "What is a directed (digraph) network?",
+              "answer": "A network where edges have a direction, shown by arrows. Travel is only permitted in the direction of the arrow.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "5ce1c4a1-b4b2-46df-ba0e-45d5036064bf",
+              "question": "What is an isomorphic graph?",
+              "answer": "Two graphs that have the same structure — the same number of vertices and the same connections — but may look different when drawn.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "ae2b9b0d-8efa-44fd-b242-9a18f0db969b",
+              "question": "What is a planar graph?",
+              "answer": "A graph that can be drawn on a plane without any edges crossing.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "c383bce1-b7f1-4ac4-b19f-f4d8fb79199a",
+              "question": "What is a Hamiltonian cycle?",
+              "answer": "A cycle that visits every vertex exactly once and returns to the start.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "12beb287-f41c-4334-a2ec-c7e4ed6ffc82",
+              "question": "Minimum and maximum edges in a connected graph with n vertices?",
+              "answer": "Minimum: n − 1 edges (a tree). Maximum: n(n − 1)/2 edges (complete graph Kn).",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "dccd020b-3813-4d1a-a425-d81543ea220c",
+          "name": "Eulerian Graphs & Planarity",
+          "flashcards": [
+            {
+              "id": "a7db117b-e9d9-40df-ba35-576498114aaa",
+              "question": "When is a graph Eulerian?",
+              "answer": "When every vertex has even degree. The graph is traversable — you can travel along every edge exactly once and return to the start.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "52fb50ae-f881-4d4d-b7b2-9cdd0a13d133",
+              "question": "When is a graph semi-Eulerian?",
+              "answer": "When exactly two vertices have odd degree. You can traverse every edge exactly once but must start at one odd vertex and finish at the other.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "90c742ca-a230-41fa-85e6-24f8636908f2",
+              "question": "When is a graph neither Eulerian nor semi-Eulerian?",
+              "answer": "When more than two vertices have odd degree — no route exists that traverses every edge exactly once.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "3446b8e2-fc48-47ee-8e39-035cc0c3ae4a",
+              "question": "For which n is the complete graph Kn Eulerian?",
+              "answer": "Kn is Eulerian when n is odd (every vertex has degree n−1, which is even when n is odd).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "0b9f90d8-d21c-40f1-a87d-25243c092750",
+              "question": "State Euler's handshaking lemma.",
+              "answer": "The sum of the degrees of all vertices in a graph equals twice the number of edges: Σ deg(v) = 2|E|.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "3ec9d0ee-2818-4868-be59-60b8a68637aa",
+              "question": "What is the planarity algorithm (Edexcel)?",
+              "answer": "1. Identify a Hamiltonian cycle in the graph and draw it as a polygon.\n2. Try to draw all remaining edges inside (or outside) the polygon without crossings.\n3. If all remaining edges can be drawn without crossing, the graph is planar; otherwise it is non-planar.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "496703ee-63b6-45ef-aa68-2b6354ed6686",
+              "question": "What problem is the route inspection problem linked to?",
+              "answer": "Eulerian and semi-Eulerian graphs — finding a route that traverses every edge at least once.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "e2d8565a-e802-48fc-83d6-49a1662a992e",
+              "question": "What is a traversable graph?",
+              "answer": "A graph that can be drawn without lifting your pen and without retracing any edge (Eulerian or semi-Eulerian).",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "31ab6b12-3dde-4057-80f1-9e7051b92875",
+          "name": "Prim's Algorithm",
+          "flashcards": [
+            {
+              "id": "d2b04468-50c1-41c7-ba7c-f3e31a491e98",
+              "question": "State Prim's algorithm for finding a minimum spanning tree.",
+              "answer": "1. Select any vertex as the starting tree.\n2. Add the cheapest edge that connects a vertex in the tree to a vertex not yet in the tree.\n3. Repeat until all vertices are in the tree.\n4. A spanning tree with n vertices has n − 1 edges.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "e4a52a97-74ff-436e-befd-f7fee9624cd1",
+              "question": "How is Prim's algorithm applied from a distance matrix?",
+              "answer": "Label rows/columns as vertices are added to the tree. At each step, select the minimum entry in the row/column of the most recently added vertex that connects to an unvisited vertex. Record edges in order.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "442f999c-a6fc-4a4f-ac5d-1a0a2fc04eb9",
+              "question": "What must you show when using Prim's algorithm in an exam?",
+              "answer": "The order in which edges are selected and the final list of edges (using edge notation like AB, not just vertex A).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "7d5a51b0-5829-4280-9797-8e562cd16423",
+              "question": "Does Prim's algorithm require sorting edges first?",
+              "answer": "No — unlike Kruskal's, Prim's grows the tree from a starting vertex and does not need edges pre-sorted.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "9229fc53-08c6-4ad1-8a28-847e50c8b648",
+              "question": "What is a common mistake when using Prim's algorithm?",
+              "answer": "Showing rejections (like Kruskal's) — Prim's only adds edges, it does not reject edges already in the tree.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "8ed6fd38-11f1-4ef5-9835-bd287f0259e7",
+              "question": "How many edges are in a spanning tree of n vertices?",
+              "answer": "Exactly n − 1 edges.",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "5ad6b450-dc91-40bd-955c-2c4db0491964",
+          "name": "Kruskal's Algorithm",
+          "flashcards": [
+            {
+              "id": "444865cb-fb40-4322-9ab2-f3724a55f27e",
+              "question": "State Kruskal's algorithm for finding a minimum spanning tree.",
+              "answer": "1. Sort all edges into ascending order of weight.\n2. Select the shortest edge that does not form a cycle with edges already selected.\n3. Repeat until the tree connects all vertices (n − 1 edges for n vertices).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "9d7dca18-aeb1-4106-b694-f434c5dc8f8b",
+              "question": "What must you show when using Kruskal's algorithm in an exam?",
+              "answer": "Edges considered in order, clearly stating which are accepted or rejected (especially when rejection prevents a cycle).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "53c08cf7-27c2-4ca0-9fff-3874cdf42a88",
+              "question": "Do Prim's and Kruskal's algorithms always give the same MST weight?",
+              "answer": "Yes — both find a minimum spanning tree with the same total weight (though the tree itself may differ if multiple MSTs exist).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "8fa13b93-8052-4b43-b56a-368b4526cb97",
+              "question": "When is an edge rejected in Kruskal's algorithm?",
+              "answer": "When adding it would create a cycle with edges already in the tree.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "ff70b7b3-f680-4354-bc14-2351e23eab97",
+              "question": "Is sorting part of Kruskal's algorithm itself?",
+              "answer": "The algorithm requires edges in order of weight, but if a question provides a pre-sorted list, you do not need to re-sort unless asked separately.",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "16bf34d1-ba7c-46e5-b2d0-c5d84160098a",
+          "name": "Dijkstra's Algorithm",
+          "flashcards": [
+            {
+              "id": "2b792370-b43f-4ea7-a0ac-d7e5a91f6df7",
+              "question": "What does Dijkstra's algorithm find?",
+              "answer": "The shortest path from a source vertex to every other vertex (or to a specific destination) in a network with non-negative edge weights.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "f22b1fd3-efce-4c4d-8044-701ac7061e66",
+              "question": "Describe Dijkstra's algorithm.",
+              "answer": "1. Label the source vertex with final value 0.\n2. Working values = distance from source via known paths.\n3. Select the vertex with the smallest working value not yet finalised; make it final.\n4. Update working values of neighbours: if (final value of current) + (edge weight) < current working value, update it.\n5. Repeat until the destination is finalised (or all vertices are finalised).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "d83d1373-6ef1-4397-80c5-0d12b5a40e98",
+              "question": "What are working values in Dijkstra's algorithm?",
+              "answer": "Temporary labels showing the shortest distance found so far from the source to that vertex. Written in order as they are discovered.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "65cb990b-8b47-45a4-8e0a-576224c77146",
+              "question": "What are final values in Dijkstra's algorithm?",
+              "answer": "Confirmed shortest distances from the source — once finalised, a vertex's label will not change.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "21fa7698-8e60-49a1-8ba8-6271c78b403c",
+              "question": "How do you find the actual shortest route after Dijkstra's algorithm?",
+              "answer": "Backtrack from the destination: at each step, subtract the edge weight from the current final value and find a neighbour whose final value equals the result.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "8fcbc37e-4b65-4540-bad0-308567373007",
+              "question": "Why must working values be written in order in the exam?",
+              "answer": "Examiners use the order of working values to verify the algorithm was applied correctly.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "f51e8109-1f83-4884-8285-19792df4186b",
+              "question": "Can Dijkstra's algorithm be used on directed networks?",
+              "answer": "Yes — only follow arcs in their permitted direction when updating working values.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "ff7abfd0-1bbc-4e10-b582-7294909c529e",
+              "question": "What is a common confusion with Dijkstra's algorithm?",
+              "answer": "Treating it like a critical path forward pass — Dijkstra selects the minimum working value at each step, not the maximum.",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "d107449f-fbf7-42e7-a922-3f118fdff475",
+          "name": "Floyd's Algorithm",
+          "flashcards": [
+            {
+              "id": "23ebf31d-2702-4ae8-a129-ea62c1215f0d",
+              "question": "What does Floyd's algorithm find?",
+              "answer": "The shortest distance between every pair of vertices in a network (all-pairs shortest paths).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "559babe3-1bcd-4df8-9275-cc0a58b5518f",
+              "question": "Describe Floyd's algorithm.",
+              "answer": "Start with a distance matrix (direct arc weights, ∞ if no direct arc, 0 on leading diagonal). For each intermediate vertex k in order, update: if d[i][k] + d[k][j] < d[i][j], replace d[i][j] with d[i][k] + d[k][j]. Repeat for all k.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "a3015406-0162-4e6d-ab7f-dd1ffded2f79",
+              "question": "What is the initial Floyd's distance matrix setup?",
+              "answer": "Entry (i, j) = weight of direct arc from i to j; use ∞ (or a large number) if no direct arc exists; diagonal entries = 0.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "003db0ac-edec-4e36-888c-7a069afd57b9",
+              "question": "What is the route matrix in Floyd's algorithm?",
+              "answer": "A matrix recording the last intermediate vertex used on the shortest route between each pair, used to reconstruct actual paths.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "ee9baa91-c897-4af6-ae4f-bc8934ab8668",
+              "question": "How does Floyd's algorithm differ from Dijkstra's?",
+              "answer": "Dijkstra finds shortest paths from one source to all others. Floyd's finds shortest paths between all pairs of vertices. Floyd's handles negative weights (no negative cycles) but Edexcel networks typically use non-negative weights.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "6fbc7756-2e0a-4c1c-83c9-0a536968fa1e",
+              "question": "How many iterations does Floyd's algorithm need for n vertices?",
+              "answer": "n iterations — one for each vertex as the allowed intermediate vertex.",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "648d8b4e-5e66-48b5-895c-a3ee9d4126e5",
+          "name": "Route Inspection (Chinese Postman)",
+          "flashcards": [
+            {
+              "id": "092c2475-a72b-4e44-b2dc-dc9fc5509653",
+              "question": "What is the route inspection problem (Chinese Postman Problem)?",
+              "answer": "Find the shortest route that traverses every edge of a network at least once, starting and finishing at the same vertex.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "a706c9f7-ca46-46ef-b9de-741964ec0f1e",
+              "question": "When can a route inspection route be found without repeating any edge?",
+              "answer": "When the graph is Eulerian (all vertices have even degree) — simply traverse an Eulerian circuit.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "06421907-7446-4724-96c6-ec9c77ae7c98",
+              "question": "What do you do for route inspection on a semi-Eulerian graph?",
+              "answer": "The route must start at one odd vertex and finish at the other. No edges need repeating, but you must identify the start and end vertices.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "336c0aef-828c-4737-adfa-f368c5e7d976",
+              "question": "What do you do for route inspection when a graph has 4 odd vertices?",
+              "answer": "1. Identify the 4 odd vertices.\n2. Find the shortest path between each of the 3 possible pairings of odd vertices (3 distinct pairings).\n3. Add the pairing with minimum total repeat distance.\n4. Total route length = sum of all edges + repeat distance.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "4b30ae70-fca1-4c23-a498-900047426651",
+              "question": "How many distinct pairings are there for 4 odd vertices?",
+              "answer": "3 distinct pairings: (A-B, C-D), (A-C, B-D), or (A-D, B-C).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "9fa60f1e-a89f-4513-beb6-dc12fed1df49",
+              "question": "How do you find how many times a vertex appears in an optimal route?",
+              "answer": "Degree of vertex ÷ 2, plus 1 for each time it is an endpoint of a repeated route (in semi-Eulerian cases).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "83b14b2c-5d4e-4d1e-b04c-58c90a30bea9",
+              "question": "What is the maximum number of odd vertices in an Edexcel route inspection question?",
+              "answer": "Four odd vertices.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "72c63485-b873-481e-922b-4cc7ba9ad96c",
+              "question": "Who first studied the Chinese Postman Problem?",
+              "answer": "Chinese mathematician Mei-Ko Kwan in 1962.",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "f489f41e-b312-473c-9ed4-8d018627b994",
+          "name": "Travelling Salesman Problem (TSP)",
+          "flashcards": [
+            {
+              "id": "d3e18a35-3fcd-47da-826a-3fe4642de17a",
+              "question": "What is the classical travelling salesman problem?",
+              "answer": "Find the shortest tour (cycle) visiting every vertex exactly once and returning to the start, on a complete network satisfying the triangle inequality.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "8b5bbdd2-6f58-4739-8130-40f275933782",
+              "question": "What is the practical travelling salesman problem?",
+              "answer": "Find the shortest route visiting every vertex at least once and returning to the start, on a network that may not be complete.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "2fed65ea-3b36-4c1e-81eb-c96469a0370c",
+              "question": "What is the triangle inequality?",
+              "answer": "For any three vertices A, B, C: d(A,C) ≤ d(A,B) + d(B,C) — the direct route is never longer than going via an intermediate vertex.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "41c2d3a0-fe92-4430-a47c-628b4878c2d8",
+              "question": "Describe the nearest neighbour algorithm for TSP.",
+              "answer": "From the start vertex, repeatedly travel to the nearest unvisited vertex until all vertices are visited, then return to the start. Repeat with each vertex as the start and take the shortest tour found.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "e8e2b6f5-432b-426f-8663-8e1ebb4de086",
+              "question": "How do you find an upper bound for TSP using the MST method?",
+              "answer": "Find the minimum spanning tree (state which algorithm), double its weight, then look for shortcuts in the original network to reduce the tour length.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "257b10ef-5a2e-4e59-894b-abef35d0fb79",
+              "question": "How do you find a lower bound for TSP (residual MST method)?",
+              "answer": "Delete each vertex (and its arcs) in turn. Find the MST of the remaining network. Add the two shortest arcs from the deleted vertex back to the remaining network. Repeat for all vertices; the highest value gives the best lower bound.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "ca945a9a-41e3-4ffd-b2af-17c8ed48255f",
+              "question": "How do you express the range containing the optimal TSP solution?",
+              "answer": "Lower bound < optimal distance ≤ Upper bound, i.e. LB < d ≤ UB.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "c232715c-ac58-4fbb-996a-f98ba6b6e69c",
+              "question": "When have you found an optimal TSP solution using bounds?",
+              "answer": "When the lower bound equals the upper bound, or when the lower bound method produces a valid tour.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "4f2a19b0-d9bf-41f7-86a6-33c2f9b9c40b",
+              "question": "What is a common mistake with the nearest neighbour algorithm?",
+              "answer": "Confusing it with Prim's algorithm — nearest neighbour visits all vertices and returns to start; Prim's builds an MST without returning.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "d040360b-dfdb-4803-be7b-7dd7be89ff77",
+              "question": "How do you convert a practical TSP to a classical TSP?",
+              "answer": "Convert the network to a complete network of shortest distances between all pairs of vertices (using Dijkstra's or inspection).",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "b9d3436b-fe2f-4d19-ac4c-898eae5d9904",
+          "name": "Activity Networks & Precedence Tables",
+          "flashcards": [
+            {
+              "id": "585e9ece-4f97-4d9e-8ef7-627cd7d7a0c1",
+              "question": "What is an activity in critical path analysis?",
+              "answer": "A task that takes time (and possibly resources) to complete. Represented by an arc in an activity-on-arc network.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "574c9a74-c0cf-4029-ad74-987a71ff1df6",
+              "question": "What is an event in critical path analysis?",
+              "answer": "The completion of one or more activities, represented by a node in the network.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "ba5fa83c-227b-4def-86e5-cece5686e510",
+              "question": "What is a precedence table (dependency table)?",
+              "answer": "A table listing each activity and its immediate predecessors — the activities that must be completed directly before it can start.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "79b9b6ee-8bea-455a-9af4-f3affeb1dbff",
+              "question": "What does activity-on-arc (AoA) mean?",
+              "answer": "Activities are shown on arcs (arrows) and events are shown on nodes (circles). This is the notation used by Edexcel.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "acad4e63-12cf-44e8-b4a3-34942527c32d",
+              "question": "What is a dummy activity?",
+              "answer": "An arc with zero duration (no time or cost) used to show logical dependencies that cannot otherwise be represented. Direction matters.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "2d54933f-19e6-4e6d-ba41-dd20aab98b2d",
+              "question": "When is a dummy needed in an activity network?",
+              "answer": "When two activities share the same start and end events but one must precede another, or to preserve unique activity identification (each activity needs a unique start-end event pair).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "26f9175e-5ba3-4c18-8654-feaea97870ea",
+              "question": "What is the source node?",
+              "answer": "The start node (labelled 0) representing the beginning of the project.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "e7468570-b1a1-414c-870f-8d3bc88f3e50",
+              "question": "What is the sink node?",
+              "answer": "The single end node representing project completion — there must be only one sink.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "ce68c19e-4cac-4595-b8da-9b37b9d4876a",
+              "question": "What does a precedence table show — immediate or all predecessors?",
+              "answer": "Only immediate (direct) predecessors, not indirect ones.",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "ee0285a7-264f-47ec-9b3b-5f74bef17750",
+          "name": "Critical Path Analysis",
+          "flashcards": [
+            {
+              "id": "ca20d315-7c2e-4dcb-84c4-7cf56522b776",
+              "question": "What is the forward pass (early event times)?",
+              "answer": "Work from the source node: Early event time at each node = maximum of (early time at previous node + activity duration) over all incoming activities.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "589ce367-bdaa-4a31-aace-ae6f882a1385",
+              "question": "What is the backward pass (late event times)?",
+              "answer": "Work from the sink node: Late event time at each node = minimum of (late time at next node − activity duration) over all outgoing activities.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "3b4dfe59-d3cf-4b5b-be39-fd56928345b4",
+              "question": "How do you find the earliest start time (EST) of an activity?",
+              "answer": "EST = early event time at the activity's start node.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "571f0b19-0157-4ef6-a5cf-fe2fe6361dfd",
+              "question": "How do you find the latest finish time (LFT) of an activity?",
+              "answer": "LFT = late event time at the activity's end node.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "8fe2a6e6-e326-4f1a-afbe-7e67ab321609",
+              "question": "How do you find the latest start time (LST) of an activity?",
+              "answer": "LST = LFT − activity duration.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "f0e69b5e-ece3-4c51-bd3b-8afbd29dc353",
+              "question": "What is a critical activity?",
+              "answer": "An activity where EST = LST (or equivalently earliest finish = latest finish). Any delay will delay the entire project.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "8f19b25d-be99-4bfe-afaa-d2039afafdac",
+              "question": "What is the critical path?",
+              "answer": "The path through the network from source to sink consisting entirely of critical activities. It determines the minimum project completion time.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "9d5220c5-4ee2-40f2-ac96-480f458cef49",
+              "question": "What is the project completion time?",
+              "answer": "The early event time (or late event time) at the sink node — the length of the critical path.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "50f04b3c-0b2f-4d5d-af1e-1a31ab7199fa",
+              "question": "Can there be more than one critical path?",
+              "answer": "Yes — a project may have multiple critical paths of equal length.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "b96ef60c-f41d-4bd6-a67f-a5cc8d2b86f7",
+              "question": "Can an activity connecting two critical events be non-critical?",
+              "answer": "Yes — an activity between critical events may have float and therefore not be critical itself.",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "67f7009a-7d37-4948-bdb2-7164589e5fc4",
+          "name": "Total Float, Gantt Charts & Scheduling",
+          "flashcards": [
+            {
+              "id": "4a772398-d3c5-4b20-bffe-eb9e4266bcb7",
+              "question": "What is total float?",
+              "answer": "The amount of time an activity can be delayed without delaying the project completion time.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "854a94ca-97e6-42ef-8a39-3445571734dc",
+              "question": "State the formula for total float.",
+              "answer": "Total float = Latest finish time − Duration − Earliest start time\n= LFT − duration − EST\n= LST − EST",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "ba1e352d-06ac-4e8d-aeef-75a5d808d17d",
+              "question": "What is the total float of a critical activity?",
+              "answer": "Zero — critical activities have no float.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "2b3b75cf-ecdb-4121-8f3f-2900ac9b0d6f",
+              "question": "What is a Gantt (cascade) chart?",
+              "answer": "A bar chart showing the earliest and latest start/finish times for each activity, illustrating how much each activity can be delayed (float shown as empty space).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "9b07ded6-1e45-40e3-9b15-ade6c0402d5c",
+              "question": "What do Gantt charts NOT show?",
+              "answer": "Dependencies between activities — read them alongside the activity network or precedence table.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "f82496c7-3982-46e3-9c0c-94a885ba5dae",
+              "question": "How do you find the lower bound on workers needed?",
+              "answer": "Lower bound = ⌈ (sum of activity durations) ÷ (project completion time) ⌉ — but this may overestimate as it ignores overlap; use a scheduling diagram for accuracy.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "f352e203-8923-4558-a86c-e39358d10c85",
+              "question": "In scheduling, if a worker has a choice of activities, which is chosen?",
+              "answer": "The activity with the lowest latest finish time (LFT) is usually assigned first.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "5b4467e0-be25-475a-8a23-6ed92f99d97c",
+              "question": "What must you show when calculating total float in an exam?",
+              "answer": "All three values used: LFT, duration, and EST (or equivalent). Stating only the float value loses marks.",
+              "createdAt": 1781254550978
+            }
+          ]
+        },
+        {
+          "id": "b9d1a48e-1708-4604-b379-5cf48c06b7c5",
+          "name": "Linear Programming",
+          "flashcards": [
+            {
+              "id": "52660437-d04b-46ba-912a-6c6600f6f280",
+              "question": "What is a decision variable in linear programming?",
+              "answer": "A variable (usually x and y) representing a quantity to be determined, such as the number of items to produce.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "fc224c03-e3e4-4a5a-9cde-ddceda8a458c",
+              "question": "What is an objective function?",
+              "answer": "The linear expression to be maximised or minimised (e.g. profit P = 3x + 5y).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "47ac6a77-3f6c-4271-acde-e9546010451f",
+              "question": "What is a constraint in linear programming?",
+              "answer": "A linear inequality (or equation) limiting the values of decision variables, often representing resource limits.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "8c5dcc15-352c-4991-85f2-17c40fd1783c",
+              "question": "What is the feasible region?",
+              "answer": "The region on a graph satisfying all constraints simultaneously, including non-negativity (x ≥ 0, y ≥ 0).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "a5085f40-7efa-4848-8f6a-6132f3764fdf",
+              "question": "Describe the vertex method for solving LP graphically.",
+              "answer": "Find the feasible region, identify all corner points (vertices), evaluate the objective function at each vertex, and select the best value (maximum or minimum as required).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "45467c34-a81f-4fd3-937c-a97b1a588809",
+              "question": "Describe the objective line (ruler) method for solving LP graphically.",
+              "answer": "Draw a line representing the objective function (e.g. P = 3x + 5y). Slide it in the direction of increasing (max) or decreasing (min) objective value, parallel to itself, until it last touches the feasible region. The optimal value occurs at the last vertex touched.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "04dc7045-c7be-4c97-987c-20bebdefcce9",
+              "question": "When is an integer solution required in LP?",
+              "answer": "When the context requires whole numbers only (e.g. number of items, people, or machines cannot be fractional).",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "7cf417ae-2c72-4846-94ca-52cd7837b62e",
+              "question": "How do you find an integer optimal solution graphically?",
+              "answer": "After finding the feasible region, test integer coordinate points within the region (especially near the LP optimum) and evaluate the objective function to find the best integer solution.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "31de0e2c-bfbc-48f9-b5e5-2ce6ac0badbf",
+              "question": "What are slack variables?",
+              "answer": "Non-negative variables added to convert ≤ constraints into equations (e.g. x + y ≤ 10 becomes x + y + s = 10, s ≥ 0). Slack represents unused resource.",
+              "createdAt": 1781254550978
+            },
+            {
+              "id": "39415052-71a4-4ad6-a022-6ca750037600",
+              "question": "What does slack represent in context?",
+              "answer": "The amount of a resource that is not used at the optimal solution.",
+              "createdAt": 1781254550978
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

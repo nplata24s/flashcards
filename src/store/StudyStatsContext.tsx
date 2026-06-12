@@ -1,0 +1,83 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
+import {
+  getWeakCardIds,
+  isWeakCard,
+  loadStudyStats,
+  mergeSessionIntoLifetime,
+  recordLifetimeAnswer,
+  saveStudyStats,
+  type CardLifetimeStats,
+  type StudyStatsData,
+} from '../storage/studyStats';
+import type { SessionStatsMap } from '../utils/smartStudy';
+
+export type StudyStatsStore = {
+  stats: StudyStatsData;
+  weakCardIds: Set<string>;
+  weakCount: number;
+  recordAnswer: (cardId: string, correct: boolean) => void;
+  mergeSession: (session: SessionStatsMap) => void;
+  getCardStats: (cardId: string) => CardLifetimeStats | undefined;
+  isCardWeak: (cardId: string) => boolean;
+};
+
+const StudyStatsContext = createContext<StudyStatsStore | null>(null);
+
+export function StudyStatsProvider({ children }: { children: ReactNode }) {
+  const [stats, setStats] = useState<StudyStatsData>(() => loadStudyStats());
+
+  const recordAnswer = useCallback((cardId: string, correct: boolean) => {
+    setStats((prev) => {
+      const next = recordLifetimeAnswer(prev, cardId, correct);
+      saveStudyStats(next);
+      return next;
+    });
+  }, []);
+
+  const mergeSession = useCallback((session: SessionStatsMap) => {
+    setStats((prev) => {
+      const next = mergeSessionIntoLifetime(prev, session);
+      saveStudyStats(next);
+      return next;
+    });
+  }, []);
+
+  const weakCardIds = useMemo(() => getWeakCardIds(stats), [stats]);
+
+  const value = useMemo<StudyStatsStore>(
+    () => ({
+      stats,
+      weakCardIds,
+      weakCount: weakCardIds.size,
+      recordAnswer,
+      mergeSession,
+      getCardStats: (cardId) => stats.cards[cardId],
+      isCardWeak: (cardId) => {
+        const s = stats.cards[cardId];
+        return s ? isWeakCard(s) : false;
+      },
+    }),
+    [stats, weakCardIds, recordAnswer, mergeSession]
+  );
+
+  return (
+    <StudyStatsContext.Provider value={value}>
+      {children}
+    </StudyStatsContext.Provider>
+  );
+}
+
+export function useStudyStats(): StudyStatsStore {
+  const ctx = useContext(StudyStatsContext);
+  if (!ctx) {
+    throw new Error('useStudyStats must be used within StudyStatsProvider');
+  }
+  return ctx;
+}

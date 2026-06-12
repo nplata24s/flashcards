@@ -1,0 +1,121 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  cursor: pointer;
+}
+
+.toggle__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggle__label {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.toggle__description {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.toggle__switch {
+  flex-shrink: 0;
+  width: 52px;
+  height: 30px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  transition: background var(--transition);
+}
+
+.toggle__switch--on {
+  background: rgba(77, 166, 255, 0.4);
+  border-color: rgba(77, 166, 255, 0.5);
+}
+
+.toggle__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform var(--transition-spring);
+}
+
+.toggle__switch--on .toggle__knob {
+  transform: translateX(22px);
+}
+
+.toggle--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle__switch:disabled {
+  cursor: not-allowed;
+}
+
+/* Checkbox */
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.checkbox--indent {
+  padding-left: 24px;
+}
+
+.checkbox__box {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background var(--transition),
+    border-color var(--transition);
+  margin-top: 1px;
+}
+
+.checkbox__box--checked {
+  background: rgba(77, 166, 255, 0.35);
+  border-color: rgba(77, 166, 255, 0.5);
+}
+
+.checkbox__check {
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+}
+
+.checkbox__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checkbox__label {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.checkbox__description {
+  font-size: 13px;
+  color: var(--text-muted);
+}
