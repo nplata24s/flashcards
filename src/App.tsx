@@ -1,7 +1,9 @@
 import { Routes, Route } from 'react-router-dom';
 import { Background } from './components/Background';
 import { StoreProvider, useStore } from './store/StoreContext';
+import { ProfileProvider, useProfile } from './store/ProfileContext';
 import { StudyStatsProvider } from './store/StudyStatsContext';
+import { ProfileSelectPage } from './pages/ProfileSelectPage';
 import { HomePage } from './pages/HomePage';
 import { SectionPage } from './pages/SectionPage';
 import { SubsectionPage } from './pages/SubsectionPage';
@@ -13,6 +15,7 @@ import './App.css';
 
 function AppRoutes() {
   const store = useStore();
+  const { profile } = useProfile();
 
   if (!store.ready) {
     return (
@@ -23,19 +26,25 @@ function AppRoutes() {
     );
   }
 
+  if (!profile) {
+    return <ProfileSelectPage />;
+  }
+
   return (
-    <Routes>
-      <Route path="/" element={<HomePage store={store} />} />
-      <Route path="/section/:sectionId" element={<SectionPage store={store} />} />
-      <Route
-        path="/section/:sectionId/subsection/:subsectionId"
-        element={<SubsectionPage store={store} />}
-      />
-      <Route path="/study" element={<StudySetupPage store={store} />} />
-      <Route path="/study/session" element={<StudySessionPage store={store} />} />
-      <Route path="/study/smart" element={<SmartStudySetupPage store={store} />} />
-      <Route path="/study/smart/session" element={<SmartStudySessionPage store={store} />} />
-    </Routes>
+    <StudyStatsProvider>
+      <Routes>
+        <Route path="/" element={<HomePage store={store} />} />
+        <Route path="/section/:sectionId" element={<SectionPage store={store} />} />
+        <Route
+          path="/section/:sectionId/subsection/:subsectionId"
+          element={<SubsectionPage store={store} />}
+        />
+        <Route path="/study" element={<StudySetupPage store={store} />} />
+        <Route path="/study/session" element={<StudySessionPage store={store} />} />
+        <Route path="/study/smart" element={<SmartStudySetupPage store={store} />} />
+        <Route path="/study/smart/session" element={<SmartStudySessionPage store={store} />} />
+      </Routes>
+    </StudyStatsProvider>
   );
 }
 
@@ -44,9 +53,9 @@ export function App() {
     <>
       <Background />
       <StoreProvider>
-        <StudyStatsProvider>
+        <ProfileProvider>
           <AppRoutes />
-        </StudyStatsProvider>
+        </ProfileProvider>
       </StoreProvider>
     </>
   );

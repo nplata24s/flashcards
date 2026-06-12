@@ -8,6 +8,7 @@ A glassmorphism flashcard app built with React, TypeScript, and Vite.
 - Regular study mode with configurable decks
 - Smart Study with weighted repetition (wrong answers appear more often)
 - Weak cards tracking across sessions — filter study to cards you struggle with
+- **Oli** and **Nick** profiles — separate Smart Study stats and weak-card lists; shared flashcard content
 
 ## Development
 
@@ -33,4 +34,4 @@ On Vercel, flashcards load from the bundled `data/flashcards.json`. User edits a
 - `npm run dev` — start dev server
 - `npm run build` — production build
 - `npm run preview` — preview production build
-- `node scripts/seed-d1.mjs` — regenerate Edexcel D1 flashcard content
+- `node scripts/seed-d1.mjs` — regenerate Decision 1 + Statistics LDS flashcard content

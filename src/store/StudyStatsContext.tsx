@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -16,6 +17,7 @@ import {
   type CardLifetimeStats,
   type StudyStatsData,
 } from '../storage/studyStats';
+import { useProfile } from './ProfileContext';
 import type { SessionStatsMap } from '../utils/smartStudy';
 
 export type StudyStatsStore = {
@@ -31,23 +33,40 @@ export type StudyStatsStore = {
 const StudyStatsContext = createContext<StudyStatsStore | null>(null);
 
 export function StudyStatsProvider({ children }: { children: ReactNode }) {
-  const [stats, setStats] = useState<StudyStatsData>(() => loadStudyStats());
+  const { profile } = useProfile();
+  const [stats, setStats] = useState<StudyStatsData>({ cards: {} });
 
-  const recordAnswer = useCallback((cardId: string, correct: boolean) => {
-    setStats((prev) => {
-      const next = recordLifetimeAnswer(prev, cardId, correct);
-      saveStudyStats(next);
-      return next;
-    });
-  }, []);
+  useEffect(() => {
+    if (!profile) {
+      setStats({ cards: {} });
+      return;
+    }
+    setStats(loadStudyStats(profile));
+  }, [profile]);
 
-  const mergeSession = useCallback((session: SessionStatsMap) => {
-    setStats((prev) => {
-      const next = mergeSessionIntoLifetime(prev, session);
-      saveStudyStats(next);
-      return next;
-    });
-  }, []);
+  const recordAnswer = useCallback(
+    (cardId: string, correct: boolean) => {
+      if (!profile) return;
+      setStats((prev) => {
+        const next = recordLifetimeAnswer(prev, cardId, correct);
+        saveStudyStats(profile, next);
+        return next;
+      });
+    },
+    [profile]
+  );
+
+  const mergeSession = useCallback(
+    (session: SessionStatsMap) => {
+      if (!profile) return;
+      setStats((prev) => {
+        const next = mergeSessionIntoLifetime(prev, session);
+        saveStudyStats(profile, next);
+        return next;
+      });
+    },
+    [profile]
+  );
 
   const weakCardIds = useMemo(() => getWeakCardIds(stats), [stats]);
 

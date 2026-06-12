@@ -1,6 +1,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
+import { createStatsSection } from './seed-stats.mjs';
 
 const now = Date.now();
 
@@ -619,12 +620,17 @@ const d1 = section('A-Level Edexcel Further Maths — Decision 1', [
   ]),
 ]);
 
-const data = { sections: [d1] };
+const stats = createStatsSection(card, subsection, section);
+
+const data = { sections: [d1, stats] };
 
 const outDir = path.resolve('data');
 mkdirSync(outDir, { recursive: true });
 const outFile = path.join(outDir, 'flashcards.json');
 writeFileSync(outFile, JSON.stringify(data, null, 2), 'utf-8');
 
-const totalCards = d1.subsections.reduce((a, s) => a + s.flashcards.length, 0);
-console.log(`Written ${d1.subsections.length} subsections, ${totalCards} flashcards to ${outFile}`);
+const d1Cards = d1.subsections.reduce((a, s) => a + s.flashcards.length, 0);
+const statsCards = stats.subsections.reduce((a, s) => a + s.flashcards.length, 0);
+console.log(
+  `Written 2 sections (${d1.subsections.length + stats.subsections.length} subsections, ${d1Cards + statsCards} flashcards) to ${outFile}`
+);

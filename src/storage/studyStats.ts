@@ -1,4 +1,5 @@
 import type { CardSessionStats } from '../utils/smartStudy';
+import type { ProfileId } from '../profiles';
 
 export interface CardLifetimeStats {
   correct: number;
@@ -9,25 +10,54 @@ export interface StudyStatsData {
   cards: Record<string, CardLifetimeStats>;
 }
 
-const STORAGE_KEY = 'flashcards-study-stats';
+const LEGACY_KEY = 'flashcards-study-stats';
+
+function storageKey(profile: ProfileId): string {
+  return `flashcards-study-stats-${profile}`;
+}
 
 const emptyStats: StudyStatsData = { cards: {} };
 
-export function loadStudyStats(): StudyStatsData {
+function parseStats(raw: string): StudyStatsData {
+  const parsed = JSON.parse(raw) as StudyStatsData;
+  if (!parsed?.cards || typeof parsed.cards !== 'object') return emptyStats;
+  return parsed;
+}
+
+/** Move old single-user stats into nick's profile once. */
+function migrateLegacyStats(profile: ProfileId): StudyStatsData | null {
+  if (profile !== 'nick') return null;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return emptyStats;
-    const parsed = JSON.parse(raw) as StudyStatsData;
-    if (!parsed?.cards || typeof parsed.cards !== 'object') return emptyStats;
+    const raw = localStorage.getItem(LEGACY_KEY);
+    if (!raw) return null;
+    const parsed = parseStats(raw);
+    localStorage.removeItem(LEGACY_KEY);
     return parsed;
   } catch {
-    return emptyStats;
+    return null;
   }
 }
 
-export function saveStudyStats(data: StudyStatsData): void {
+export function loadStudyStats(profile: ProfileId): StudyStatsData {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    const raw = localStorage.getItem(storageKey(profile));
+    if (raw) return parseStats(raw);
+  } catch {
+    /* fall through */
+  }
+
+  const migrated = migrateLegacyStats(profile);
+  if (migrated) {
+    saveStudyStats(profile, migrated);
+    return migrated;
+  }
+
+  return emptyStats;
+}
+
+export function saveStudyStats(profile: ProfileId, data: StudyStatsData): void {
+  try {
+    localStorage.setItem(storageKey(profile), JSON.stringify(data));
   } catch {
     /* storage unavailable */
   }
@@ -77,12 +107,4 @@ export function mergeSessionIntoLifetime(
     }
   }
   return next;
-}
-
-export function countWeakCardsInDeck(
-  deckCardIds: string[],
-  stats: StudyStatsData
-): number {
-  const weak = getWeakCardIds(stats);
-  return deckCardIds.filter((id) => weak.has(id)).length;
 }

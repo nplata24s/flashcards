@@ -7,6 +7,7 @@ import { GlassInput } from '../components/GlassInput';
 import { Modal } from '../components/Modal';
 import type { Store } from '../store/StoreContext';
 import { useStudyStats } from '../store/StudyStatsContext';
+import { useProfile } from '../store/ProfileContext';
 import './HomePage.css';
 
 interface HomePageProps {
@@ -17,6 +18,7 @@ export function HomePage({ store }: HomePageProps) {
   const navigate = useNavigate();
   const { data, totalCards, addSection, deleteSection } = store;
   const { weakCount } = useStudyStats();
+  const { profileLabel, switchProfile } = useProfile();
   const [showAddSection, setShowAddSection] = useState(false);
   const [newSectionName, setNewSectionName] = useState('');
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
@@ -37,7 +39,17 @@ export function HomePage({ store }: HomePageProps) {
   return (
     <Layout>
       <header className="home__header animate-fade-in">
-        <h1 className="home__title">Flashcards</h1>
+        <div className="home__header-row">
+          <h1 className="home__title">Flashcards</h1>
+          <button
+            type="button"
+            className="home__profile-badge"
+            onClick={switchProfile}
+            title="Switch profile"
+          >
+            {profileLabel}
+          </button>
+        </div>
         <p className="home__subtitle">
           {data.sections.length} section{data.sections.length !== 1 ? 's' : ''}{' '}
           · {subsectionCount} subsection{subsectionCount !== 1 ? 's' : ''} ·{' '}
